@@ -34,7 +34,8 @@ const Tracker = ({ onShowExitSurvey }) => {
             '/irrigation-scheduler': 'irrigation-scheduler',
             '/tillage-planting': 'tillage-planting',
             '/docs': 'docs',
-            '/feedback': 'feedback'
+            '/feedback': 'feedback',
+            '/survey': 'survey'
         };
         const detectedTool = toolMapping[path] || 'home';
         console.log('🔍 Tool Detection:', { path, detectedTool, fullHash: window.location.hash });

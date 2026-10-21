@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { database } from '../firebase';
 import { ref, set, serverTimestamp } from 'firebase/database';
 
 const ExitSurveyModal = ({ show, onClose, uniqueUserId, locationData, currentVisitId }) => {
+    const navigate = useNavigate();
+    const [showInvite, setShowInvite] = useState(false);
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 480);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -143,6 +146,13 @@ const ExitSurveyModal = ({ show, onClose, uniqueUserId, locationData, currentVis
             // Mark as completed in session storage
             sessionStorage.setItem('exitSurveyCompleted', 'true');
             
+            // Farmers get invited to the impact survey; everyone else just closes
+            if (response === 'yes') {
+                setShowInvite(true);
+                setIsSubmitting(false);
+                return;
+            }
+
             // Close modal after brief delay
             setTimeout(() => {
                 onClose();
@@ -157,6 +167,11 @@ const ExitSurveyModal = ({ show, onClose, uniqueUserId, locationData, currentVis
     const handleSkip = () => {
         sessionStorage.setItem('exitSurveySkipped', 'true');
         onClose();
+    };
+
+    const handleTakeSurvey = () => {
+        onClose();
+        navigate('/survey');
     };
 
     if (!show) return null;
@@ -180,11 +195,25 @@ const ExitSurveyModal = ({ show, onClose, uniqueUserId, locationData, currentVis
             <div style={styles.overlay}>
                 <div style={styles.modal}>
                     <div style={styles.header}>
-                        <h2 style={styles.title}>One Quick Question</h2>
-                        <p style={styles.subtitle}>Help us understand our users better</p>
+                        <h2 style={styles.title}>{showInvite ? 'Thank You!' : 'One Quick Question'}</h2>
+                        <p style={styles.subtitle}>{showInvite ? 'Your input helps improve AgroVAP' : 'Help us understand our users better'}</p>
                     </div>
                     
-                    {isSubmitting ? (
+                    {showInvite ? (
+                        <>
+                            <p style={styles.question}>
+                                Would you take 2-3 minutes to complete our AgroVAP impact survey?
+                            </p>
+                            <div style={styles.buttonContainer}>
+                                <button style={{...styles.button, ...styles.yesButton}} onClick={handleTakeSurvey}>
+                                    Take the survey
+                                </button>
+                            </div>
+                            <button style={styles.skipButton} onClick={onClose}>
+                                Maybe later
+                            </button>
+                        </>
+                    ) : isSubmitting ? (
                         <div style={styles.submittingText}>
                             Thank you for your response! 
                         </div>

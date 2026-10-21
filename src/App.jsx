@@ -11,6 +11,7 @@ import Documentation from "./components/Documentation";
 import Tracker from "./components/Tracker";
 import NavButton from "./components/NavButton";
 import FeedbackForm from "./components/FeedbackForm";
+import SurveyForm from "./components/SurveyForm";
 import ExitSurveyModal from "./components/ExitSurveyModal";
 
 function App() {
@@ -42,6 +43,7 @@ function App() {
                     <Route path="/tillage-planting" element={<TillagePlantingViewer />} />
                     <Route path="/docs" element={<Documentation />} />
                     <Route path="/feedback" element={<FeedbackForm />} />
+                    <Route path="/survey" element={<SurveyForm />} />
                 </Routes>
                 
                 {/* Exit Survey Modal */}
