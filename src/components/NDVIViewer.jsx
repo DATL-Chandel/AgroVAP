@@ -42,7 +42,7 @@ const NDVIViewer = () => {
             <iframe
                 src={ndviUrl}
                 style={iframeStyle}
-                title="NDVI & LST Viewer"
+                title="Field-Level Assessment"
             />
         </div>
     );

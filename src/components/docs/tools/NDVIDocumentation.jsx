@@ -146,11 +146,45 @@ const NDVIDocumentation = () => {
         </h3>
     );
 
+    // Climate and soil datasets used by the layer list
+    const extraDatasets = [
+        {
+            name: 'Daymet V4',
+            id: 'NASA/ORNL/DAYMET_V4',
+            description: 'Daily 1 km weather for North America. Used for rainfall and air temperature on USA fields, up to Daymet\'s last available day.',
+            link: 'https://developers.google.com/earth-engine/datasets/catalog/NASA_ORNL_DAYMET_V4'
+        },
+        {
+            name: 'GRIDMET',
+            id: 'IDAHO_EPSCOR/GRIDMET',
+            description: 'Daily 4 km gridded weather for the contiguous USA. Used for ET0, wind speed, and relative humidity, and for rainfall and air temperature on recent dates after Daymet ends.',
+            link: 'https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_GRIDMET'
+        },
+        {
+            name: 'ERA5-Land Daily',
+            id: 'ECMWF/ERA5_LAND/DAILY_AGGR',
+            description: 'Global daily reanalysis at about 11 km. Used for air temperature, ET0, wind speed, and relative humidity on fields outside the USA.',
+            link: 'https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR'
+        },
+        {
+            name: 'CHIRPS Daily',
+            id: 'UCSB-CHG/CHIRPS/DAILY',
+            description: 'Global daily rainfall at about 5 km. Used for rainfall on fields outside the USA.',
+            link: 'https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY'
+        },
+        {
+            name: 'ISRIC SoilGrids',
+            id: 'projects/soilgrids-isric/*',
+            description: 'Global soil property maps at 250 m for six depths (0 to 200 cm). Used for the soil layers: sand, silt, clay, bulk density, CEC, nitrogen, pH, organic carbon, and coarse fragments.',
+            link: 'https://www.isric.org/explore/soilgrids'
+        }
+    ];
+
     return (
         <>
             <header style={styles.header}>
 
-                    <h1 style={styles.title}>NDVI & LST Analysis Tool Documentation</h1>
+                    <h1 style={styles.title}>Field-Level Assessment Tool Documentation</h1>
                     <p style={{
                         fontSize: isMobile ? '14px' : '16px',
                         lineHeight: '1.6',
@@ -159,7 +193,7 @@ const NDVIDocumentation = () => {
                         margin: '0 auto',
                         marginBottom: isMobile ? '15px' : '20px',
                     }}>
-                        Welcome to the comprehensive guide for the NDVI & LST Viewer. This documentation will help you understand and utilize all the features effectively.
+                        Welcome to the comprehensive guide for the Field-Level Assessment tool. This documentation will help you understand and utilize all the features effectively.
                     </p>
                 </header>
 
@@ -178,7 +212,7 @@ const NDVIDocumentation = () => {
                             lineHeight: '1.6',
                             color: '#333'
                         }}>
-                            The NDVI & LST Analysis Tool is a comprehensive platform for visualizing and analyzing both Normalized Difference Vegetation Index (NDVI) and Land Surface Temperature (LST) data. It provides farmers, agronomists, and researchers with the ability to monitor crop health, track vegetation changes over time, assess thermal conditions, and make informed decisions based on satellite imagery. This tool leverages Google Earth Engine's vast repository of satellite imagery to deliver up-to-date NDVI and LST data for agricultural fields.
+                            The Field-Level Assessment tool is a comprehensive platform for visualizing field-level spatial data on a map. It combines satellite layers (Normalized Difference Vegetation Index, NDVI, and Land Surface Temperature, LST), daily climate layers (rainfall, air temperature, ET0, wind speed, and relative humidity), and soil property layers (sand, silt, clay, bulk density, cation exchange capacity, nitrogen, pH, organic carbon, and coarse fragments). It provides farmers, agronomists, and researchers with the ability to monitor crop health, track vegetation changes over time, assess thermal and weather conditions, understand soil properties at different depths, and make informed decisions. Every layer is clipped to the fields you draw, with a color bar that states the data source and resolution. This tool leverages Google Earth Engine's vast repository of satellite imagery and environmental datasets.
                         </div>
                     </div>
                 </div>
@@ -191,7 +225,11 @@ const NDVIDocumentation = () => {
                         <li style={styles.listItem}><span style={styles.bold}>NDVI Mean Temporal Plot:</span> Evaluate average NDVI trends over time for selected regions.</li>
                         <li style={styles.listItem}><span style={styles.bold}>LST Analysis:</span> Land Surface Temperature monitoring using Landsat satellite data.</li>
                         <li style={styles.listItem}><span style={styles.bold}>LST Mean Temporal Plot:</span> Evaluate average LST trends over time for selected regions.</li>
-                        <li style={styles.listItem}><span style={styles.bold}>Download Features:</span> Export NDVI and LST data as TIFF files for individual fields.</li>
+                        <li style={styles.listItem}><span style={styles.bold}>Single Layer List:</span> Choose any satellite, climate, or soil layer from one "Select Layer" dropdown.</li>
+                        <li style={styles.listItem}><span style={styles.bold}>Climate Layers:</span> Daily maps and field-mean time series for rainfall, air temperature, ET0, wind speed, and relative humidity.</li>
+                        <li style={styles.listItem}><span style={styles.bold}>Soil Layers:</span> Maps and depth profiles for nine soil properties (0 to 200 cm), with a depth selector.</li>
+                        <li style={styles.listItem}><span style={styles.bold}>Auto-Fitted Color Range:</span> Climate and soil color bars adjust to the values inside your fields so differences are easier to see.</li>
+                        <li style={styles.listItem}><span style={styles.bold}>Download Features:</span> Export NDVI and LST data as TIFF and PNG files for individual fields.</li>
                     </ul>
                 </div>
 
@@ -306,6 +344,65 @@ const NDVIDocumentation = () => {
                             <li style={styles.listItem}><span style={styles.bold}>PNG Image:</span> High-quality image format for presentations and reports.</li>
                             <li style={styles.listItem}>Files include proper coordinate system and metadata for GIS compatibility.</li>
                             <li style={styles.listItem}>High-resolution satellite background imagery included in downloads.</li>
+                            <li style={styles.listItem}>Downloads are currently available for NDVI and LST. Downloads for climate and soil layers are coming soon.</li>
+                        </ul>
+                    </div>
+
+                    <div style={styles.subsection}>
+                        <SubsectionTitle icon={
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#3498db' }}>
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        }>
+                            7. Layer Selection & Color Ranges
+                        </SubsectionTitle>
+                        <ul style={styles.list}>
+                            <li style={styles.listItem}>After loading data, use the <span style={styles.bold}>Select Layer</span> dropdown to switch between NDVI, LST, climate layers, and soil layers.</li>
+                            <li style={styles.listItem}>Layers with dates (satellite and climate) show a date list. Pick a date to update the map.</li>
+                            <li style={styles.listItem}>Soil layers have no dates, because they are long-term maps. Pick a soil depth instead.</li>
+                            <li style={styles.listItem}>Climate and soil color bars are fitted to the lowest and highest values inside your fields for the selected date or depth, so field-level differences are easier to see.</li>
+                            <li style={styles.listItem}>If a field is smaller than the data's pixel size, the map shows one color. This is a limit of the data resolution, which is stated on every color bar.</li>
+                            <li style={styles.listItem}>If no NDVI or LST images exist for the selected fields and dates, the climate and soil layers remain available.</li>
+                        </ul>
+                    </div>
+
+                    <div style={styles.subsection}>
+                        <SubsectionTitle icon={
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#3498db' }}>
+                                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+                            </svg>
+                        }>
+                            8. Climate Layers
+                        </SubsectionTitle>
+                        <ul style={styles.list}>
+                            <li style={styles.listItem}><span style={styles.bold}>Available layers:</span> Rainfall (in/day), Air Temperature (daily mean, °F), ET0 (mm/day), Wind Speed (mph), and Relative Humidity (%).</li>
+                            <li style={styles.listItem}><span style={styles.bold}>Rainfall and air temperature (USA):</span> Daymet V4 at 1 km. Dates after Daymet's last available day use GRIDMET at 4 km.</li>
+                            <li style={styles.listItem}><span style={styles.bold}>ET0, wind speed, and relative humidity (USA):</span> GRIDMET at 4 km.</li>
+                            <li style={styles.listItem}><span style={styles.bold}>Outside the USA:</span> CHIRPS at 5 km for rainfall, and ERA5-Land at 11 km for the other layers.</li>
+                            <li style={styles.listItem}>Each layer shows a daily map for the selected date and a time-series chart of the field mean for every field.</li>
+                            <li style={styles.listItem}>The color bar title shows the dataset and resolution used for the selected date.</li>
+                        </ul>
+                    </div>
+
+                    <div style={styles.subsection}>
+                        <SubsectionTitle icon={
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: '#3498db' }}>
+                                <path d="M3 18h18"/>
+                                <path d="M3 14h18"/>
+                                <path d="M3 10h18"/>
+                                <path d="M3 6h18"/>
+                            </svg>
+                        }>
+                            9. Soil Layers
+                        </SubsectionTitle>
+                        <ul style={styles.list}>
+                            <li style={styles.listItem}><span style={styles.bold}>Available layers:</span> Sand, Silt, and Clay Content (%), Bulk Density (lb/ft³), Cation Exchange Capacity (cmol/kg), Nitrogen (%), pH, Organic Carbon (%), and Coarse Fragments (%).</li>
+                            <li style={styles.listItem}><span style={styles.bold}>Data:</span> ISRIC SoilGrids at 250 m resolution, a long-term map predicted from soil samples and environmental data. It does not change with the selected dates.</li>
+                            <li style={styles.listItem}><span style={styles.bold}>Depths:</span> 0-5, 5-15, 15-30, 30-60, 60-100, and 100-200 cm. Pick a depth to update the map.</li>
+                            <li style={styles.listItem}>A depth-profile chart shows the field-mean value at each depth for every field.</li>
+                            <li style={styles.listItem}>Values are model predictions and are best used as a guide. For exact values, use a soil test of your own field.</li>
                         </ul>
                     </div>
                 </div>
@@ -363,15 +460,15 @@ const NDVIDocumentation = () => {
                                             borderRadius: '4px',
                                             display: 'inline-block'
                                         }}>
-                                            "COPERNICUS/S2"
+                                            "COPERNICUS/S2_HARMONIZED"
                                         </code>
                                     </td>
                                     <td style={{ padding: '15px', borderBottom: '1px solid #ddd', color: '#333' }}>
-                                        Sentinel-2 MSI Level-1C data for vegetation monitoring. Provides high-resolution optical imagery 
+                                        Sentinel-2 MSI harmonized data (10 m) for NDVI vegetation monitoring. Provides high-resolution optical imagery
                                         for land monitoring, emergency management, and security services.
                                     </td>
                                     <td style={{ padding: '15px', borderBottom: '1px solid #ddd', backgroundColor: '#f8f9fa' }}>
-                                        <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2" 
+                                        <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_HARMONIZED"
                                            target="_blank" 
                                            rel="noopener noreferrer"
                                            style={{ 
@@ -479,6 +576,43 @@ const NDVIDocumentation = () => {
                                         </a>
                                     </td>
                                 </tr>
+                                {extraDatasets.map((d, i) => {
+                                    const bg = i % 2 === 0 ? '#f8f9fa' : 'white';
+                                    return (
+                                        <tr key={d.id} style={{ backgroundColor: bg }}>
+                                            <td style={{ padding: '15px', borderBottom: '1px solid #ddd' }}>
+                                                <span style={{ fontWeight: 'bold', color: '#2c3e50', display: 'block', marginBottom: '5px' }}>
+                                                    {d.name}
+                                                </span>
+                                                <code style={{
+                                                    color: '#666',
+                                                    fontSize: '12px',
+                                                    backgroundColor: '#f1f1f1',
+                                                    padding: '4px 6px',
+                                                    borderRadius: '4px',
+                                                    display: 'inline-block'
+                                                }}>
+                                                    "{d.id}"
+                                                </code>
+                                            </td>
+                                            <td style={{ padding: '15px', borderBottom: '1px solid #ddd', color: '#333' }}>
+                                                {d.description}
+                                            </td>
+                                            <td style={{ padding: '15px', borderBottom: '1px solid #ddd' }}>
+                                                <a href={d.link}
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   style={{
+                                                       color: '#3498db',
+                                                       textDecoration: 'none',
+                                                       fontWeight: 'bold'
+                                                   }}>
+                                                    View Dataset →
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
                             </tbody>
                         </table>
                     </div>
@@ -493,7 +627,7 @@ const NDVIDocumentation = () => {
                         marginTop: '20px',
                         flexWrap: 'wrap'
                     }}>
-                        {/* NDVI Tool Demo */}
+                        {/* Field-Level Assessment Demo */}
                         <div style={{
                             flex: '1',
                             background: 'linear-gradient(135deg, #1a5f3c 0%, #2ecc71 100%)',
@@ -531,7 +665,7 @@ const NDVIDocumentation = () => {
                                     fontWeight: '600',
                                     letterSpacing: '0.5px'
                                 }}>
-                                    NDVI Tool Demo
+                                    Field-Level Assessment Demo
                                 </h3>
                                 <p style={{
                                     margin: '0 0 30px 0',
@@ -566,7 +700,7 @@ const NDVIDocumentation = () => {
                                                 border: 'none'
                                             }}
                                             src="https://www.youtube.com/embed/9bCo0e-_KLw"
-                                            title="NDVI Tool Demo Video"
+                                            title="Field-Level Assessment Demo Video"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                             allowFullScreen
                                         />
@@ -618,7 +752,7 @@ const NDVIDocumentation = () => {
                                 </div>
                             </div>
                         </div>
-                        {/* NDVI Tool Demo (Mobile) */}
+                        {/* Field-Level Assessment Demo (Mobile) */}
                         <div style={{
                             flex: '1',
                             background: 'linear-gradient(135deg, #c0392b 0%, #e74c3c 100%)',
@@ -656,7 +790,7 @@ const NDVIDocumentation = () => {
                                     fontWeight: '600',
                                     letterSpacing: '0.5px'
                                 }}>
-                                    NDVI Tool Demo (Mobile)
+                                    Field-Level Assessment Demo (Mobile)
                                 </h3>
                                 <p style={{
                                     margin: '0 0 30px 0',
@@ -691,7 +825,7 @@ const NDVIDocumentation = () => {
                                                 border: 'none'
                                             }}
                                             src="https://www.youtube.com/embed/2oWeFjff-dY"
-                                            title="NDVI Tool Demo Video (Mobile)"
+                                            title="Field-Level Assessment Demo Video (Mobile)"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                             allowFullScreen
                                         />

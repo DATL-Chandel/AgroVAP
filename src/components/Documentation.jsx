@@ -127,7 +127,7 @@ const Documentation = () => {
                             }
                         }}
                     >
-                        NDVI & LST Viewer
+                        Field-Level Assessment
                     </div>
                     <div 
                         style={{
