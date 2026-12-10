@@ -43,9 +43,20 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                     lineHeight: '1.6',
                     color: colors.text
                 }}>
-                    <span style={styles.bold}>Temperature Cap (T<sub>cap</sub>):</span> 95°F (35°C) — <a href="https://content.ces.ncsu.edu/pdf/peanut-growth-and-development-an/2025-01-08/11._TERMINOLOGY.pdf" target="_blank" rel="noopener noreferrer" style={{fontSize: '12px', color: colors.link}}>NC State Peanut Info 2025</a>
+                    <span style={styles.bold}>Temperature Cap (T<sub>cap</sub>):</span> 95°F (35°C) — <a href="https://content.ces.ncsu.edu/pdf/peanut-production-practices/2025-12-12/3._on_Practices.pdf" target="_blank" rel="noopener noreferrer" style={{fontSize: '12px', color: colors.link}}>NC State 2026 Peanut Information, Table 3-3</a>
+                </p>
+                <p style={{
+                    fontSize: isMobile ? '14px' : '16px',
+                    lineHeight: '1.6',
+                    color: colors.text
+                }}>
+                    <span style={styles.bold}>GDD Start:</span> Emergence, taken as 7 days after the planting date (2025 Virginia Peanut Production Guide, Table 14)
                 </p>
             </div>
+
+            <p style={{fontSize: '13px', color: '#666', fontStyle: 'italic', marginTop: '15px', lineHeight: '1.5'}}>
+                Harvest maturity (R8) is from the 2025 Virginia Peanut Production Guide, Table 5. R1-R7 are that guide's days-after-planting stages (Table 14) converted to GDD (base 56°F, cap 95°F, counted from emergence) using daily GRIDMET weather at Tidewater AREC, Suffolk, VA, for May 1 plantings in 2015-2024. GDD is a guide only; confirm stages in the field.
+            </p>
 
             <h4 style={{
                 fontSize: isMobile ? '16px' : '18px',
@@ -81,16 +92,15 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                     gap: '5px'
                 }}>
                     {[
-                        { stage: 'Emergence', gdd: '100-125', color: '#E3F2FD' },
-                        { stage: 'Vegetative', gdd: '200-250', color: '#BBDEFB' },
-                        { stage: 'Bloom (R1)', gdd: '400-500', color: '#90CAF9' },
-                        { stage: 'Peg (R2)', gdd: '600-700', color: '#64B5F6' },
-                        { stage: 'Pod (R3)', gdd: '800-900', color: '#42A5F5' },
-                        { stage: 'Full Pod (R4)', gdd: '1100-1200', color: '#2196F3' },
-                        { stage: 'Seed (R5)', gdd: '1400-1500', color: '#1E88E5' },
-                        { stage: 'Full Seed (R6)', gdd: '1700-1800', color: '#1976D2' },
-                        { stage: 'Maturity (R7)', gdd: '2000-2100', color: '#1565C0' },
-                        { stage: 'Harvest (R8)', gdd: '2300-2400', color: '#0D47A1' }
+                        { stage: 'Emergence', gdd: '0', color: '#E3F2FD' },
+                        { stage: 'Flower (R1)', gdd: '580', color: '#BBDEFB' },
+                        { stage: 'Peg (R2)', gdd: '790', color: '#90CAF9' },
+                        { stage: 'Pod (R3)', gdd: '1,120', color: '#64B5F6' },
+                        { stage: 'Full Pod (R4)', gdd: '1,240', color: '#42A5F5' },
+                        { stage: 'Pod-Fill (R5)', gdd: '1,360', color: '#2196F3' },
+                        { stage: 'Full Seed (R6)', gdd: '1,600', color: '#1976D2' },
+                        { stage: 'Maturity (R7)', gdd: '2,450', color: '#1565C0' },
+                        { stage: 'Harvest (R8)', gdd: '2,650', color: '#0D47A1' }
                     ].map((item, index) => (
                         <div key={index} style={{
                             display: 'flex',
@@ -121,7 +131,7 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                             }}>
                                 {item.gdd} GDD
                             </div>
-                            {index < 9 && (
+                            {index < 8 && (
                                 <div style={{
                                     position: 'absolute',
                                     right: '-12px',
@@ -155,155 +165,32 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                 gap: '20px',
                 marginLeft: '10px'
             }}>
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        1. Emergence (100-125 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Cotyledons appear above soil surface</li>
-                        <li style={styles.listItem}>Management: Ensure adequate soil moisture, scout for early pests</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        2. Vegetative/V1-V2 (200-250 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>First true leaves unfold</li>
-                        <li style={styles.listItem}>Management: Complete post-emergence herbicide applications</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        3. Beginning Bloom/R1 (400-500 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Yellow flowers begin to appear</li>
-                        <li style={styles.listItem}>Management: Monitor for foliar diseases, maintain soil moisture</li>
-                    </ul>
-            </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        4. Beginning Peg/R2 (600-700 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Pegs (gynophores) grow downward from fertilized flowers</li>
-                        <li style={styles.listItem}>Management: Critical water needs period, avoid cultivation</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        5. Beginning Pod/R3 (800-900 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Pegs enter soil and begin pod development</li>
-                        <li style={styles.listItem}>Management: Maintain consistent soil moisture, apply calcium if needed</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        6. Full Pod/R4 (1100-1200 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Pods reach full size but seeds are not mature</li>
-                        <li style={styles.listItem}>Management: Monitor for leaf spot and white mold, apply fungicides</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        7. Beginning Seed/R5 (1400-1500 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Seeds begin filling pods</li>
-                        <li style={styles.listItem}>Management: Maintain irrigation, continue disease management</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        8. Full Seed/R6 (1700-1800 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Seeds fill pod cavity, pods near full size</li>
-                        <li style={styles.listItem}>Management: Monitor soil moisture, continue fungicide program</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        9. Beginning Maturity/R7 (2000-2100 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>Inside of pod shell begins to show darkening</li>
-                        <li style={styles.listItem}>Management: Begin maturity assessment, prepare for harvest</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h5 style={{
-                        fontSize: isMobile ? '15px' : '16px',
-                        fontWeight: '600',
-                        color: colors.primary,
-                        marginBottom: '8px'
-                    }}>
-                        10. Harvest Maturity/R8 (2300-2400 GDD)
-                    </h5>
-                    <ul style={{...styles.list, marginLeft: '15px'}}>
-                        <li style={styles.listItem}>70-80% of pods reach mature color</li>
-                        <li style={styles.listItem}>Management: Assess maturity using hull scrape method, time harvest for optimal quality</li>
-                    </ul>
-                </div>
+                {[
+                    { title: '1. Emergence (0 GDD, ~7 days after planting)', desc: 'Seedling cracks the ground; cotyledons visible. GDD counting starts here.', mgmt: 'Ensure adequate soil moisture, scout for early pests (thrips, cutworms), complete weed control program' },
+                    { title: '2. Flower/R1 (580 GDD, ~45 days after planting)', desc: 'One-half of the plants with a bloom', mgmt: 'Monitor for foliar diseases, maintain soil moisture' },
+                    { title: '3. Beginning Peg/R2 (790 GDD, ~55 days after planting)', desc: 'First visible peg (gynophore)', mgmt: 'Critical water needs period, avoid cultivation, monitor calcium levels' },
+                    { title: '4. Beginning Pod/R3 (1,120 GDD, ~70 days after planting)', desc: 'Peg tip swollen to twice the peg diameter', mgmt: 'Maintain consistent soil moisture, apply calcium if needed' },
+                    { title: '5. Full Pod/R4 (1,240 GDD, ~75 days after planting)', desc: 'Fully expanded pod, to dimensions characteristic of the variety', mgmt: 'Monitor for leaf spot and white mold, apply fungicides' },
+                    { title: '6. Beginning Pod-Fill/R5 (1,360 GDD, ~80 days after planting)', desc: 'Pod in which seed is visible in cross-section', mgmt: 'Maintain irrigation, continue disease management' },
+                    { title: '7. Full Size Seed/R6 (1,600 GDD, ~90 days after planting)', desc: 'Seed is filling the pod cavity', mgmt: 'Monitor soil moisture, continue fungicide program' },
+                    { title: '8. Beginning Maturity/R7 (2,450 GDD, ~130 days after planting)', desc: 'Pods have interior hull color and orange-to-brown mesocarp', mgmt: 'Begin maturity assessment, prepare for harvest' },
+                    { title: '9. Harvest Maturity/R8 (2,650 GDD, ~150-160 days after planting)', desc: '70% of harvestable pods have orange, brown, or black mesocarp. Varies by variety: Sullivan 2,600; Bailey II, NC-20, Emery 2,650; Walton, Wynne 2,700 GDD.', mgmt: 'Confirm digging date with the pod blast (hull color) method' }
+                ].map((item, index) => (
+                    <div key={index}>
+                        <h5 style={{
+                            fontSize: isMobile ? '15px' : '16px',
+                            fontWeight: '600',
+                            color: colors.primary,
+                            marginBottom: '8px'
+                        }}>
+                            {item.title}
+                        </h5>
+                        <ul style={{...styles.list, marginLeft: '15px'}}>
+                            <li style={styles.listItem}>{item.desc}</li>
+                            <li style={styles.listItem}>Management: {item.mgmt}</li>
+                        </ul>
+                    </div>
+                ))}
             </div>
 
             <h4 style={{
@@ -347,41 +234,15 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                         <ul style={{...styles.list}}>
                             <li style={{...styles.listItem}}>
                                 <a 
-                                    href="https://extension.uga.edu/publications/detail.html?number=B1146" 
+                                    href="https://www.pubs.ext.vt.edu/category/crops.html" 
                                     target="_blank" 
                                     rel="noopener noreferrer" 
                                     style={{color: colors.link, textDecoration: 'none', fontWeight: '500'}}
                                 >
-                                    University of Georgia Extension - Peanut Production Field Guide
+                                    Virginia Cooperative Extension (2025). 2025 Virginia Peanut Production Guide, SPES-652
                                 </a>
                                 <span style={{fontSize: '13px', display: 'block', color: '#666', marginTop: '2px'}}>
-                                    Contains detailed information on peanut growth stages and management
-                                </span>
-                            </li>
-                            <li style={{...styles.listItem}}>
-                                <a 
-                                    href="https://content.ces.ncsu.edu/peanut-information" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer" 
-                                    style={{color: colors.link, textDecoration: 'none', fontWeight: '500'}}
-                                >
-                                    North Carolina State University Extension - Peanut Information
-                                </a>
-                                <span style={{fontSize: '13px', display: 'block', color: '#666', marginTop: '2px'}}>
-                                    Includes growth stage information and GDD requirements
-                                </span>
-                            </li>
-                            <li style={{...styles.listItem}}>
-                                <a 
-                                    href="https://www.aces.edu/blog/topics/crop-production/peanut-ipm-guide/" 
-                                    target="_blank" 
-                                    rel="noopener noreferrer" 
-                                    style={{color: colors.link, textDecoration: 'none', fontWeight: '500'}}
-                                >
-                                    Alabama Cooperative Extension System - Peanut IPM Guide
-                                </a>
-                                <span style={{fontSize: '13px', display: 'block', color: '#666', marginTop: '2px'}}>
-                                    Information on growth stages and management
+                                    Table 5: heat units to maturity by variety (R8). Table 14: growth stages in days after planting (Tidewater AREC, May 1 planting)
                                 </span>
                             </li>
                         </ul>
@@ -390,28 +251,28 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                         <ul style={{...styles.list}}>
                             <li style={{...styles.listItem}}>
                                 <a 
-                                    href="https://sites.ext.vt.edu/newsletter-archive/peanut-production/2023.pdf" 
+                                    href="https://content.ces.ncsu.edu/pdf/peanut-production-practices/2025-12-12/3._on_Practices.pdf" 
                                     target="_blank" 
                                     rel="noopener noreferrer" 
                                     style={{color: colors.link, textDecoration: 'none', fontWeight: '500'}}
                                 >
-                                    Virginia Tech Tidewater Agricultural Research Center - Virginia Peanut Production Guide
+                                    NC State Extension (2026). 2026 Peanut Information, Chapter 3: Peanut Production Practices
                                 </a>
                                 <span style={{fontSize: '13px', display: 'block', color: '#666', marginTop: '2px'}}>
-                                    Contains growth stage information
+                                    Table 3-3: heat units to maturity by variety (56°F base, 95°F ceiling)
                                 </span>
                             </li>
                             <li style={{...styles.listItem}}>
                                 <a 
-                                    href="https://edis.ifas.ufl.edu/publication/AG411" 
+                                    href="https://www.climatologylab.org/gridmet.html" 
                                     target="_blank" 
                                     rel="noopener noreferrer" 
                                     style={{color: colors.link, textDecoration: 'none', fontWeight: '500'}}
                                 >
-                                    University of Florida IFAS Extension - Methods to Evaluate Peanut Maturity for Harvest
+                                    GRIDMET daily weather data (Climatology Lab, University of California Merced)
                                 </a>
                                 <span style={{fontSize: '13px', display: 'block', color: '#666', marginTop: '2px'}}>
-                                    Guidelines for determining peanut maturity
+                                    Weather used to convert Table 14 days after planting to GDD
                                 </span>
                             </li>
                         </ul>
