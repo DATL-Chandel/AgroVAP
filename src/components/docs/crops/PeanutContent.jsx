@@ -100,7 +100,7 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                         { stage: 'Pod-Fill (R5)', gdd: '1,360', color: '#2196F3' },
                         { stage: 'Full Seed (R6)', gdd: '1,600', color: '#1976D2' },
                         { stage: 'Maturity (R7)', gdd: '2,450', color: '#1565C0' },
-                        { stage: 'Harvest (R8)', gdd: '2,650', color: '#0D47A1' }
+                        { stage: 'Harvest (R8)', gdd: '2,700', color: '#0D47A1' }
                     ].map((item, index) => (
                         <div key={index} style={{
                             display: 'flex',
@@ -174,7 +174,7 @@ const PeanutContent = ({ isMobile, colors, styles }) => {
                     { title: '6. Beginning Pod-Fill/R5 (1,360 GDD, ~80 days after planting)', desc: 'Pod in which seed is visible in cross-section', mgmt: 'Maintain irrigation, continue disease management' },
                     { title: '7. Full Size Seed/R6 (1,600 GDD, ~90 days after planting)', desc: 'Seed is filling the pod cavity', mgmt: 'Monitor soil moisture, continue fungicide program' },
                     { title: '8. Beginning Maturity/R7 (2,450 GDD, ~130 days after planting)', desc: 'Pods have interior hull color and orange-to-brown mesocarp', mgmt: 'Begin maturity assessment, prepare for harvest' },
-                    { title: '9. Harvest Maturity/R8 (2,650 GDD, ~150-160 days after planting)', desc: '70% of harvestable pods have orange, brown, or black mesocarp. Varies by variety: Sullivan 2,600; Bailey II, NC-20, Emery 2,650; Walton, Wynne 2,700 GDD.', mgmt: 'Confirm digging date with the pod blast (hull color) method' }
+                    { title: '9. Harvest Maturity/R8 (2,700 GDD, ~150-160 days after planting)', desc: '70% of harvestable pods have orange, brown, or black mesocarp. Varies by variety: Sullivan 2,600; Bailey II, NC-20, Emery 2,650; Walton, Wynne 2,700 GDD.', mgmt: 'Confirm digging date with the pod blast (hull color) method' }
                 ].map((item, index) => (
                     <div key={index}>
                         <h5 style={{
